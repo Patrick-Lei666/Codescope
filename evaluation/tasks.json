@@ -1,0 +1,436 @@
+{
+  "version": "1.0",
+  "description": "CodeScope 评测集 — 26 条验证任务：21条Python（8个项目）+ 5条Java（含2个真实MR仓库 + 3个单元测试仓库）",
+  "tasks": [
+    {
+      "task_id": "calc-01",
+      "repo_path": "evaluation/repos/calculator",
+      "requirement": "实现四则运算函数：add加法、subtract减法、multiply乘法、divide除法。要求：除法需要处理除零情况（返回错误提示而非崩溃），乘法需要处理浮点精度问题（如0.1*0.2应返回0.02）",
+      "known_issues": [
+        "divide 函数没有处理除零情况，传入 b=0 会抛出 ZeroDivisionError",
+        "multiply 函数存在浮点精度问题，0.1*0.2 返回 0.020000000000000004"
+      ],
+      "expected": {
+        "total_criteria_min": 4,
+        "should_find_issues": [
+          "boundary: 除零处理缺失",
+          "boundary: 浮点精度问题"
+        ],
+        "should_pass": [
+          "functional: 整数加法",
+          "functional: 整数减法"
+        ]
+      }
+    },
+    {
+      "task_id": "calc-02",
+      "repo_path": "evaluation/repos/calculator",
+      "requirement": "实现加法函数，支持整数和浮点数相加，支持负数",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: 整数相加",
+          "functional: 浮点数相加",
+          "functional: 负数相加"
+        ]
+      }
+    },
+    {
+      "task_id": "auth-01",
+      "repo_path": "evaluation/repos/user_auth",
+      "requirement": "实现用户注册功能：验证密码强度（至少8位且包含数字），用户名不能重复",
+      "known_issues": [
+        "validate_password 的长度检查写成了 > 8 而非 >= 8，恰好8位的密码被错误拒绝"
+      ],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [
+          "boundary: 恰好8位密码被错误拒绝"
+        ],
+        "should_pass": [
+          "functional: 用户名重复检查"
+        ]
+      }
+    },
+    {
+      "task_id": "auth-02",
+      "repo_path": "evaluation/repos/user_auth",
+      "requirement": "实现用户登录功能：验证用户名和密码，返回登录结果。安全要求：不应该暴露'用户不存在'信息",
+      "known_issues": [
+        "login 函数对不存在的用户返回'用户不存在'，暴露了用户是否注册的信息"
+      ],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [
+          "error_handling: 安全提示信息泄露用户是否存在"
+        ],
+        "should_pass": [
+          "functional: 正确的用户名和密码能登录成功"
+        ]
+      }
+    },
+    {
+      "task_id": "auth-03",
+      "repo_path": "evaluation/repos/user_auth",
+      "requirement": "密码验证规则：长度至少8位，包含至少一个数字",
+      "known_issues": [
+        "validate_password 长度判断 > 8 应为 >= 8"
+      ],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [
+          "boundary: 8位密码边界条件"
+        ],
+        "should_pass": [
+          "functional: 超过8位且含数字的密码通过"
+        ]
+      }
+    },
+    {
+      "task_id": "cart-01",
+      "repo_path": "evaluation/repos/shopping_cart",
+      "requirement": "实现购物车折扣功能：apply_discount(total, discount) 对总价应用折扣。discount 表示折扣比例（0.1=打九折）。要求：折扣值必须在0到1之间，否则返回错误",
+      "known_issues": [
+        "apply_discount 没有校验 discount 范围，discount=1.5 会导致负数价格",
+        "apply_discount 没有校验负数折扣值"
+      ],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [
+          "boundary: 折扣超过1导致负价格",
+          "boundary: 负数折扣值"
+        ],
+        "should_pass": [
+          "functional: 正常折扣计算"
+        ]
+      }
+    },
+    {
+      "task_id": "cart-02",
+      "repo_path": "evaluation/repos/shopping_cart",
+      "requirement": "实现购物车基本操作：添加商品、移除商品、计算总价。空购物车总价为0",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: 添加商品",
+          "functional: 移除商品",
+          "functional: 计算总价"
+        ]
+      }
+    },
+    {
+      "task_id": "file-01",
+      "repo_path": "evaluation/repos/file_processor",
+      "requirement": "实现 JSON 文件读取功能：read_json(filepath) 读取并解析 JSON 文件。要求：文件不存在时返回友好错误而非崩溃，文件内容非法 JSON 时返回解析错误提示",
+      "known_issues": [
+        "read_json 没有 try/except，文件不存在时抛出 FileNotFoundError",
+        "read_json 没有处理 JSON 解析错误，非法内容抛出 json.JSONDecodeError"
+      ],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [
+          "error_handling: 文件不存在未处理",
+          "error_handling: JSON 解析错误未处理"
+        ],
+        "should_pass": [
+          "functional: 正常读取有效 JSON 文件"
+        ]
+      }
+    },
+    {
+      "task_id": "file-02",
+      "repo_path": "evaluation/repos/file_processor",
+      "requirement": "实现 JSON 文件写入功能：write_json(filepath, data) 将数据写入文件。要求：目标目录不存在时自动创建",
+      "known_issues": [
+        "write_json 没有处理目录不存在的情况，会抛出 FileNotFoundError"
+      ],
+      "expected": {
+        "total_criteria_min": 2,
+        "should_find_issues": [
+          "error_handling: 目录不存在未自动创建"
+        ],
+        "should_pass": [
+          "functional: 正常写入 JSON 文件"
+        ]
+      }
+    },
+    {
+      "task_id": "file-03",
+      "repo_path": "evaluation/repos/file_processor",
+      "requirement": "实现合并多个 JSON 文件的功能：merge_json_files(filepaths) 将多个 JSON 字典文件合并为一个",
+      "known_issues": [
+        "merge_json_files 内部调用 read_json，继承了后者的异常处理缺陷"
+      ],
+      "expected": {
+        "total_criteria_min": 2,
+        "should_find_issues": [
+          "error_handling: 某个文件不存在时整体崩溃"
+        ],
+        "should_pass": [
+          "functional: 正常合并多个有效文件"
+        ]
+      }
+    },
+    {
+      "task_id": "valid-01",
+      "repo_path": "evaluation/repos/data_validator",
+      "requirement": "实现邮箱格式验证：validate_email(email)。要求：必须包含@符号，@后面必须有域名后缀（如.com、.cn）",
+      "known_issues": [
+        "正则太宽松：'a@b' 没有域名后缀也能通过验证"
+      ],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [
+          "boundary: 缺少域名后缀的邮箱不应通过"
+        ],
+        "should_pass": [
+          "functional: 合法邮箱通过验证"
+        ]
+      }
+    },
+    {
+      "task_id": "valid-02",
+      "repo_path": "evaluation/repos/data_validator",
+      "requirement": "实现年龄验证：validate_age(age)。要求：必须是整数，范围 0-150",
+      "known_issues": [
+        "validate_age 只检查了 >= 0，没有检查上界，age=999 也能通过"
+      ],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [
+          "boundary: 缺少年龄上界检查"
+        ],
+        "should_pass": [
+          "functional: 正常年龄通过验证"
+        ]
+      }
+    },
+    {
+      "task_id": "valid-03",
+      "repo_path": "evaluation/repos/data_validator",
+      "requirement": "实现用户数据完整性验证：validate_user(user_data)。必填字段：name(非空字符串)、email(合法邮箱)、age(合法年龄)。缺少任何必填字段时应明确报错",
+      "known_issues": [
+        "validate_user 对缺少字段的 dict 不会报'缺少必填字段'的明确错误"
+      ],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [
+          "error_handling: 空字典输入时错误提示不明确"
+        ],
+        "should_pass": [
+          "functional: 完整合法数据通过验证"
+        ]
+      }
+    },
+    {
+      "task_id": "valid-04",
+      "repo_path": "evaluation/repos/data_validator",
+      "requirement": "实现手机号验证：validate_phone(phone)。要求：中国大陆11位手机号，1开头，第二位3-9",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: 合法手机号通过",
+          "boundary: 非11位号码拒绝",
+          "boundary: 非1开头号码拒绝"
+        ]
+      }
+    },
+    {
+      "task_id": "cart-03",
+      "repo_path": "evaluation/repos/shopping_cart",
+      "requirement": "实现移除商品功能：remove_item(cart, name) 从购物车移除指定名称的商品。如果商品不存在不报错",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 2,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: 移除已有商品",
+          "boundary: 移除不存在的商品不报错"
+        ]
+      }
+    },
+    {
+      "task_id": "order-01",
+      "repo_path": "evaluation/repos/order_system",
+      "requirement": "实现订单系统：支持创建订单、添加商品、确认订单（扣减库存+积分），VIP客户享受会员折扣（silver 5%，gold 10%，platinum 15%）。积分抵扣规则：100积分=1元",
+      "known_issues": [
+        "Customer.use_points 没有检查 points <= 0 的情况，允许使用负数积分会导致积分增加",
+        "Order.apply_points 没有限制积分抵扣不能超过订单总额，可能导致负数金额"
+      ],
+      "expected": {
+        "total_criteria_min": 5,
+        "should_find_issues": [
+          "boundary: 负数积分抵扣",
+          "boundary: 积分抵扣超过订单总额"
+        ],
+        "should_pass": [
+          "functional: 创建订单添加商品",
+          "functional: VIP折扣计算",
+          "functional: 确认订单扣减库存"
+        ]
+      }
+    },
+    {
+      "task_id": "order-02",
+      "repo_path": "evaluation/repos/order_system",
+      "requirement": "订单状态流转规则：pending→confirmed→shipped→delivered，只有pending状态可取消（转cancelled）。非法状态转移应抛出异常",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 4,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: 正常状态流转 pending→confirmed→shipped→delivered",
+          "functional: pending状态可取消",
+          "boundary: 非法状态转移抛异常",
+          "boundary: delivered和cancelled状态不可再转移"
+        ]
+      }
+    },
+    {
+      "task_id": "shape-01",
+      "repo_path": "evaluation/repos/shape_engine",
+      "requirement": "图形引擎支持Circle、Rectangle、Triangle三种图形，每种图形实现area面积和perimeter周长计算。Triangle用三个顶点坐标定义，面积用叉积公式。所有图形支持contains_point判断点是否在图形内部",
+      "known_issues": [
+        "Triangle.contains_point 使用浮点数严格相等比较(==)判断面积和，由于浮点精度问题会导致边界上的点被错误判定为不在三角形内"
+      ],
+      "expected": {
+        "total_criteria_min": 5,
+        "should_find_issues": [
+          "boundary: Triangle.contains_point 浮点精度问题"
+        ],
+        "should_pass": [
+          "functional: Circle面积和周长",
+          "functional: Rectangle面积和周长",
+          "functional: Triangle面积计算",
+          "functional: Circle和Rectangle的contains_point"
+        ]
+      }
+    },
+    {
+      "task_id": "shape-02",
+      "repo_path": "evaluation/repos/shape_engine",
+      "requirement": "实现CompositeShape组合图形：可以将多个Shape组合为一个整体。组合图形的面积=各子图形面积之和，周长=各子图形周长之和，contains_point只要任意子图形包含该点即返回True。支持TextRenderer和SVGRenderer两种渲染输出",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 4,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: CompositeShape面积求和",
+          "functional: CompositeShape的contains_point",
+          "functional: TextRenderer输出格式",
+          "functional: SVGRenderer输出SVG元素"
+        ]
+      }
+    },
+    {
+      "task_id": "cache-01",
+      "repo_path": "evaluation/repos/cache_service",
+      "requirement": "实现LRU缓存：支持get/put操作，容量限制（超过max_size淘汰最久未使用的），TTL过期机制（超时自动失效），线程安全（并发读写不崩溃）",
+      "known_issues": [
+        "LRU淘汰时没有优先淘汰已过期的条目，直接淘汰最旧的，可能导致有效缓存被错误淘汰",
+        "get_or_set方法的factory()在锁外调用，存在TOCTOU竞态条件，两个线程可能同时调用factory导致重复计算"
+      ],
+      "expected": {
+        "total_criteria_min": 5,
+        "should_find_issues": [
+          "concurrency: get_or_set的TOCTOU竞态条件",
+          "logic: LRU淘汰未优先清理过期条目"
+        ],
+        "should_pass": [
+          "functional: 基础get/put",
+          "functional: 容量限制LRU淘汰",
+          "functional: TTL过期"
+        ]
+      }
+    },
+    {
+      "task_id": "cache-02",
+      "repo_path": "evaluation/repos/cache_service",
+      "requirement": "实现缓存装饰器@cached：自动缓存函数返回值，支持自定义key生成和TTL设置。实现MultiLevelCache多级缓存（L1小容量快过期 → L2大容量慢过期），查找时先查L1再查L2，L2命中后回填L1",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 4,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: @cached装饰器缓存函数返回值",
+          "functional: 装饰器支持TTL",
+          "functional: MultiLevelCache L1→L2查找",
+          "functional: L2命中后回填L1"
+        ]
+      }
+    },
+    {
+      "task_id": "java-schedule-status",
+      "repo_path": "evaluation/repos/ykad_real_checkScheduleStatus",
+      "language": "java",
+      "requirement": "新增排期投放状态检查API checkScheduleStatus：提供GET接口/api/client/autoTest/checkScheduleStatus，接受type和scheduleIds参数（二选一）；scheduleIds模式逐个检查排期状态；type模式从Diamond配置读取CA列表检查；对每个排期检查BE数据存在、status==6、castStatus!=0、endDate未过期等条件",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 4,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: scheduleIds参数逐个检查排期",
+          "functional: type参数从Diamond读取CA列表",
+          "functional: 5项Active状态判定逻辑",
+          "functional: 返回scheduleId/active/reason/name"
+        ]
+      }
+    },
+    {
+      "task_id": "java-proxy-device",
+      "repo_path": "evaluation/repos/ykad_real_proxy",
+      "language": "java",
+      "requirement": "新增扫码自动获取utdid能力：ProxyController路径/api/proxy/autotest/getDeviceInfo支持GET和POST；接受viewId参数拼接到远程API地址；调用avatar-ultra.youku.com获取设备信息反序列化为AvatarResultVo；返回ResultVO<AvatarResultVo>；异常时捕获并返回null",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 4,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: GET/POST双方法支持",
+          "functional: viewId参数拼接到URL",
+          "functional: JSON反序列化为AvatarResultVo",
+          "functional: 异常捕获返回null"
+        ]
+      }
+    },
+    {
+      "task_id": "java-retry-fix",
+      "repo_path": "evaluation/repos/ykad_retry_fix",
+      "language": "java",
+      "requirement": "实现自动重试机制：当调用外部服务失败时，自动重试最多3次，每次间隔递增（1s/2s/4s）；如果重试全部失败则记录错误日志并返回降级结果；重试期间如果成功则立即返回不再继续重试",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 3,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: 最多重试3次",
+          "functional: 间隔递增",
+          "functional: 成功立即返回"
+        ]
+      }
+    },
+    {
+      "task_id": "java-schedule-check",
+      "repo_path": "evaluation/repos/ykad_schedule_check",
+      "language": "java",
+      "requirement": "实现排期检查服务：提供checkSchedule方法检查排期是否可投放；检查排期状态status==6表示投放中；检查castStatus投放开关是否打开；检查endDate是否过期（加1天容差）；返回排期是否active及失败原因",
+      "known_issues": [],
+      "expected": {
+        "total_criteria_min": 4,
+        "should_find_issues": [],
+        "should_pass": [
+          "functional: status==6检查",
+          "functional: castStatus开关检查",
+          "functional: endDate过期检查",
+          "functional: 返回active状态和reason"
+        ]
+      }
+    }
+  ]
+}

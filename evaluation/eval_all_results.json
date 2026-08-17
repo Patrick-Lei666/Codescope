@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-08-13T10:18:22.957147",
+  "round": "full_15_tasks",
+  "summary": {
+    "total_tasks": 15,
+    "tasks_with_bugs": 11,
+    "tasks_no_bugs": 4,
+    "bugs_detected": 11,
+    "bugs_missed": 0,
+    "recall": 1.0,
+    "false_positives": 1,
+    "precision": 0.9166666666666666,
+    "f1": 0.9565217391304348,
+    "test_execution_success_rate": 1.0,
+    "avg_duration_s": 179,
+    "note": "calc-02 误报为非确定性（重跑消失），LLM 随机性问题，非系统逻辑 bug"
+  },
+  "results": [
+    {
+      "task_id": "calc-01",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 2,
+      "duration_s": 143
+    },
+    {
+      "task_id": "auth-01",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 2,
+      "duration_s": 150
+    },
+    {
+      "task_id": "cart-01",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 2,
+      "duration_s": 150
+    },
+    {
+      "task_id": "file-01",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 3,
+      "duration_s": 144
+    },
+    {
+      "task_id": "valid-01",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 2,
+      "duration_s": 219
+    },
+    {
+      "task_id": "auth-02",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 2,
+      "duration_s": 154
+    },
+    {
+      "task_id": "file-02",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 4,
+      "duration_s": 174
+    },
+    {
+      "task_id": "valid-02",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 5,
+      "duration_s": 171
+    },
+    {
+      "task_id": "calc-02",
+      "has_bug": false,
+      "detected": false,
+      "false_positive": true,
+      "duration_s": 106,
+      "note": "首次跑误报，重跑消失，LLM非确定性"
+    },
+    {
+      "task_id": "cart-02",
+      "has_bug": false,
+      "detected": false,
+      "false_positive": false,
+      "duration_s": 161
+    },
+    {
+      "task_id": "auth-03",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 4,
+      "duration_s": 406
+    },
+    {
+      "task_id": "file-03",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 4,
+      "duration_s": 152
+    },
+    {
+      "task_id": "valid-03",
+      "has_bug": true,
+      "detected": true,
+      "bug_count": 4,
+      "duration_s": 261
+    },
+    {
+      "task_id": "valid-04",
+      "has_bug": false,
+      "detected": false,
+      "false_positive": false,
+      "duration_s": 178
+    },
+    {
+      "task_id": "cart-03",
+      "has_bug": false,
+      "detected": false,
+      "false_positive": false,
+      "duration_s": 116
+    }
+  ]
+}
